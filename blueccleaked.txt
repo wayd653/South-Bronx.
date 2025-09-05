@@ -1,0 +1,1303 @@
+--Leaked By VortX Hub Deobfusctor V2 BETA
+--Join Our official VortX Hub Discord  (https://discord.gg/nhPU4AHxGd) 
+
+local Library = loadstring(game:GetObjects("rbxassetid://7657867786")[1].Source)("Pepsi's UI Library")
+
+-- Create main window
+local Window = Library:CreateWindow({
+    Name = 'blue.cc',
+    Themeable = {
+        Info = 'Discord Server: VzYTJ7Y',
+        Credit = true, -- Shows library credits
+    },
+    DefaultTheme = shared.themename or '{"__Designer.Colors.main":"4dbed9"}'
+})
+
+-- Create tab and section
+local GeneralTab = Window:CreateTab({Name = 'General'})
+local MainSection = GeneralTab:CreateSection({
+    Name = 'Main Controls',
+    Side = 'Left'
+})
+
+-- Add a toggle with keybind
+MainSection:AddToggle({
+    Name = 'Chip auto farm',
+    Value = false,
+    Flag = 'auto_farm',
+        Callback = function(state)
+        loadstring(game:HttpGet('https://pastebin.com/raw/5uXv990f'))()
+    end
+})
+
+MainSection:AddButton({
+    Name = 'box auto farm',
+    Callback = function()
+        loadstring(game:HttpGet('https://pastebin.com/raw/Yitz4dyk'))()
+    end
+})
+
+local GeneralSection = GeneralTab:CreateSection({
+    Name = 'esp',
+    Side = 'Right'  -- 'Left' or 'Right'
+})
+
+GeneralSection:AddButton({
+    Name = 'ATM',
+    Callback = function()
+        loadstring(game:HttpGet('https://pastebin.com/raw/ikvvvwYW'))()
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'box',
+    Callback = function()
+        loadstring(game:HttpGet('https://pastebin.com/raw/FVpv6mnq'))()
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'Skeleton',
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/melvin123gp/shit/refs/heads/main/skeleto"))()()
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'cham',
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/melvin123gp/e21/refs/heads/main/111"))()()
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'Inventory',
+    Callback = function()
+        loadstring(game:HttpGet('https://pastebin.com/raw/4b3B5nmZ'))()
+    end
+})
+
+local GeneralSection = GeneralTab:CreateSection({
+    Name = 'Firerate',
+    Side = 'Right'  -- 'Left' or 'Right'
+})
+
+GeneralSection:AddButton({
+    Name = 'fire rate',
+    Callback = function()
+        local Players = game:GetService("Players")
+-- Function to enable one-shot
+local function enableOneShot(tool)
+    if tool:IsA("Tool") then
+        local settingModule = tool:FindFirstChild("Setting")
+
+        if settingModule and settingModule:IsA("ModuleScript") then
+            local success, settings = pcall(require, settingModule)
+
+            if success and type(settings) == "table" and settings.FireRate ~= nil then
+                settings.Auto = true;
+                settings.FireRate = 0.07;
+                setting.ReloadTime = 0;
+                setting.Accuracy = 1;
+                setting.SpreadX = 0;
+                setting.SpreadY = 0;
+                setting.Range = 50000;
+                setting.JamChance = 0;
+                setting.CameraRecoilingEnabled = false;
+                setting.Recoil = 0;
+                print("god mode activated.")
+            else
+                print("The 'Setting' module is invalid or does not contain 'BaseDamage'.")
+            end
+        else
+            print("This tool does not have a 'Setting' module.")
+        end
+    end
+end
+
+-- Monitor equipped tools
+local function onCharacterAdded(character)
+    character.ChildAdded:Connect(function(child)
+        if child:IsA("Tool") then
+            enableOneShot(child)
+        end
+    end)
+
+    -- Check for tools that may already be equipped
+    for _, child in ipairs(character:GetChildren()) do
+        if child:IsA("Tool") then
+            enableOneShot(child)
+        end
+    end
+end
+
+-- Setup for the local player
+local localPlayer = Players.LocalPlayer
+
+if localPlayer.Character then
+    onCharacterAdded(localPlayer.Character)
+end
+
+localPlayer.CharacterAdded:Connect(onCharacterAdded)
+    end
+})
+
+GeneralSection:AddButton({
+    Name = '3 person lock',
+    Callback = function()
+        local Area = game:GetService("Workspace")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local MyCharacter = LocalPlayer.Character
+local MyRoot = MyCharacter:FindFirstChild("Head")
+local MyHumanoid = MyCharacter:FindFirstChild("Humanoid")
+local Mouse = LocalPlayer:GetMouse()
+local MyView = Area.CurrentCamera
+local MyTeamColor = LocalPlayer.TeamColor
+local HoldingM2 = true
+local Active = true
+local Lock = false
+local Epitaph = .010
+local HeadOffset = Vector3.new(0, .1, 0)
+
+_G.TeamCheck = false
+_G.AimPart = "Head"
+_G.Sensitivity = 0
+_G.CircleSides = 64
+_G.CircleColor = Color3.fromRGB(255, 0, 130)
+_G.CircleTransparency = 0
+_G.CircleRadius = 200
+_G.CircleFilled = false
+_G.CircleVisible = true
+_G.CircleThickness = 1
+
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Position = Vector2.new(MyView.ViewportSize.X / 2, MyView.ViewportSize.Y / 2)
+FOVCircle.Radius = _G.CircleRadius
+FOVCircle.Filled = _G.CircleFilled
+FOVCircle.Color = _G.CircleColor
+FOVCircle.Visible = _G.CircleVisible
+FOVCircle.Transparency = _G.CircleTransparency
+FOVCircle.NumSides = _G.CircleSides
+FOVCircle.Thickness = _G.CircleThickness
+
+local function CursorLock()
+	UIS.MouseBehavior = Enum.MouseBehavior.LockCenter
+end
+local function UnLockCursor()
+	HoldingM2 = true Active = true Lock = false 
+	UIS.MouseBehavior = Enum.MouseBehavior.Default
+end
+function FindNearestPlayer()
+	local dist = math.huge
+	local Target = nil
+	for _, v in pairs(Players:GetPlayers()) do
+		if v ~= LocalPlayer and v.Character:FindFirstChild("Humanoid") and v.Character:FindFirstChild("Humanoid").Health > 0 and v.Character:FindFirstChild("Head") and v then
+			local TheirCharacter = v.Character
+			local CharacterRoot, Visible = MyView:WorldToViewportPoint(TheirCharacter[_G.AimPart].Position)
+			if Visible then
+				local RealMag = (Vector2.new(Mouse.X, Mouse.Y) - Vector2.new(CharacterRoot.X, CharacterRoot.Y)).Magnitude
+				if RealMag < dist and RealMag < FOVCircle.Radius then
+					dist = RealMag
+					Target = TheirCharacter
+				end
+			end
+		end
+	end
+	return Target
+end
+
+UIS.InputBegan:Connect(function(Input)
+	if Input.UserInputType == Enum.UserInputType.MouseButton2 then
+		HoldingM2 = true
+		Active = true
+		Lock = true
+		if Active then
+        	local The_Enemy = FindNearestPlayer()
+			while HoldingM2 do task.wait(.000001)
+				if Lock and The_Enemy ~= nil then
+					local Future = The_Enemy.Head.CFrame + (The_Enemy.Head.Velocity * Epitaph)
+					MyView.CFrame = CFrame.lookAt(MyView.CFrame.Position, Future.Position)
+					CursorLock()
+				end
+			end
+		end
+	end
+end)
+UIS.InputEnded:Connect(function(Input)
+	if Input.UserInputType == Enum.UserInputType.MouseButton2 then
+		UnLockCursor()
+	end
+end)
+game.StarterGui:SetCore("SendNotification", {Title = "Mouse lock", Text = "Loaded", Duration = 5,})
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'instant loot',
+    Callback = function()
+        for i,v in pairs(game:GetService("Workspace"):GetDescendants()) do
+    if v:IsA("ProximityPrompt") then
+        v["HoldDuration"] = 0
+    end
+end
+ 
+ 
+game:GetService("ProximityPromptService").PromptButtonHoldBegan:Connect(function(v)
+    v["HoldDuration"] = 0
+end)
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'delete J',
+    Callback = function()
+        loadstring(game:HttpGet('https://pastebin.com/raw/nGp4HFHa'))()
+    end
+})
+
+local GeneralSection = GeneralTab:CreateSection({
+    Name = 'Game',
+    Side = 'Left'  -- 'Left' or 'Right'
+})
+
+GeneralSection:AddButton({
+    Name = 'Bright',
+    Callback = function()
+        local lighting = game:GetService("Lighting");
+    lighting.Ambient = Color3.fromRGB(255, 255, 255);
+    lighting.Brightness = 1;
+    lighting.FogEnd = 1e10;
+    for i, v in pairs(lighting:GetDescendants()) do
+        if v:IsA("BloomEffect") or v:IsA("BlurEffect") or v:IsA("ColorCorrectionEffect") or v:IsA("SunRaysEffect") then
+            v.Enabled = false;
+        end;
+    end;
+    lighting.Changed:Connect(function()
+        lighting.Ambient = Color3.fromRGB(255, 255, 255);
+        lighting.Brightness = 1;
+        lighting.FogEnd = 1e10;
+    end);
+    spawn(function()
+        local character = game:GetService("Players").LocalPlayer.Character;
+        while wait() do
+            repeat wait() until character ~= nil;
+            if not character.HumanoidRootPart:FindFirstChildWhichIsA("PointLight") then
+                local headlight = Instance.new("PointLight", character.HumanoidRootPart);
+                headlight.Brightness = 1;
+                headlight.Range = 60;
+            end;
+        end;
+    end);
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'Enable reset button',
+    Callback = function()
+        while true do
+     game:GetService("StarterGui"):SetCore("ResetButtonCallback", true)
+     game:GetService("RunService").RenderStepped:Wait()
+    end
+end
+})
+
+GeneralSection:AddButton({
+    Name = 'join low server',
+    Callback = function()
+        getgenv().AutoTeleport = true
+getgenv().DontTeleportTheSameNumber = true --If you set this true it won't teleport to the server if it has the same number of players as your current server
+getgenv().CopytoClipboard = false
+
+if not game:IsLoaded() then
+    print("Game is loading waiting... | Amnesia Empty Server Finder")
+    repeat
+        wait()
+    until game:IsLoaded()
+    end
+
+local maxplayers = math.huge
+local serversmaxplayer;
+local goodserver;
+local gamelink = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
+
+function serversearch()
+    for _, v in pairs(game:GetService("HttpService"):JSONDecode(game:HttpGetAsync(gamelink)).data) do
+        if type(v) == "table" and maxplayers > v.playing then
+            serversmaxplayer = v.maxPlayers
+            maxplayers = v.playing
+            goodserver = v.id
+        end
+    end
+    print("Currently checking the servers with max this number of players : " .. maxplayers .. " | Amnesia Empty Server Finder")
+end
+
+function getservers()
+    serversearch()
+    for i,v in pairs(game:GetService("HttpService"):JSONDecode(game:HttpGetAsync(gamelink))) do
+        if i == "nextPageCursor" then
+            if gamelink:find("&cursor=") then
+                local a = gamelink:find("&cursor=")
+                local b = gamelink:sub(a)
+                gamelink = gamelink:gsub(b, "")
+            end
+            gamelink = gamelink .. "&cursor=" ..v
+            getservers()
+        end
+    end
+end
+
+getservers()
+
+    print("All of the servers are searched") 
+	print("Server : " .. goodserver .. " Players : " .. maxplayers .. "/" .. serversmaxplayer .. " | Amnesia Empty Server Finder")
+    if CopytoClipboard then
+    setclipboard(goodserver)
+    end
+    if AutoTeleport then
+        if DontTeleportTheSameNumber then 
+            if #game:GetService("Players"):GetPlayers() - 1 == maxplayers then
+                return warn("It has same number of players (except you)")
+            elseif goodserver == game.JobId then
+                return warn("Your current server is the most empty server atm") 
+            end
+        end
+        print("AutoTeleport is enabled. Teleporting to : " .. goodserver)
+        game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, goodserver)
+    end
+   end,
+})
+
+GeneralSection:AddButton({
+    Name = 'Spoof name',
+    Callback = function()
+         getgenv().name = "////???////"
+ 
+local Plr = game.Players.LocalPlayer
+for Index, Value in next, game:GetDescendants() do 
+    if Value.ClassName == "TextLabel" then 
+        local has = string.find(Value.Text,Plr.Name) 
+        if has then 
+            local str = Value.Text:gsub(Plr.Name,name)
+            Value.Text = str 
+        end
+        Value:GetPropertyChangedSignal("Text"):Connect(function()
+            local str = Value.Text:gsub(Plr.Name,name)
+            Value.Text = str 
+        end)
+    end
+end
+ 
+game.DescendantAdded:Connect(function(Value)
+    if Value.ClassName == "TextLabel" then 
+        local has = string.find(Value.Text,Plr.Name)
+        Value:GetPropertyChangedSignal("Text"):Connect(function()
+            local str = Value.Text:gsub(Plr.Name,name)
+            Value.Text = str 
+        end)
+        if has then 
+            local str = Value.Text:gsub(Plr.Name,name)
+            Value.Text = str 
+        end
+ 
+    end
+end)
+   end,
+})
+
+GeneralSection:AddButton({
+    Name = 'Inf zoom',
+    Callback = function()
+          getgenv().host = game:GetService'Players'.LocalPlayer
+
+host.CameraMaxZoomDistance = math.huge
+    end
+})
+
+local GeneralSection = GeneralTab:CreateSection({
+    Name = 'no lag',
+    Side = 'Right'  -- 'Left' or 'Right'
+})
+
+GeneralSection:AddButton({
+    Name = 'FPS boost',
+    Callback = function()
+        --[[
+MAX FPS BOOSTER  | TRULY DOGSHIT PS1 GRAPHICS
+
+-no textures
+-simple shadows
+-simple water
+-no particles, reflections, or post effects
+-simplified hitboxes
+-no rendering tiny parts (<5 studs)
+--faster dex
+-**no terrain at all** | replaced with a huge baseplate | press CTRL+BRACKETS to change the baseplate height
+
+--]]
+
+if not game:IsLoaded() then
+	game.Loaded:Wait()
+	wait(10)
+end
+
+local function check(inst)
+	local class = inst.ClassName
+	if class == "Decal" or class == "Texture" then 
+		inst.Texture = ""
+	elseif class == "SpecialMesh" then 
+		inst.TextureId = ""
+	elseif class == "ParticleEmitter" then
+		inst.Texture = ""
+		inst.Rate = 0
+	elseif inst:IsA("BasePart") then 
+		inst.Material = "SmoothPlastic"
+		inst.Reflectance = 0
+		inst.CastShadow = false
+		if class == "MeshPart" then 
+			inst.TextureID = ""
+			inst.CollisionFidelity = "Hull"
+		elseif class == "UnionOperation" then
+			inst.CollisionFidelity = "Hull"
+		end
+		if inst.Anchored and inst.Size.Magnitude < 5 then
+			inst.Transparency = 1
+			inst.CanCollide = false
+			--inst:Destroy()
+		end
+	end
+end
+
+local function removeDups(children)
+	if #children > 99 then
+		local myname = tostring(game:GetService("Players").LocalPlayer)
+		local fake = {Name = myname}
+		for i=1,#children do
+			local name1 = children[i].Name
+			if name1 ~= myname and name1 ~= "Terrain" then
+				local moved = false
+				for j=i+1,#children do
+					if children[j].Name == name1 then
+						moved = true
+						children[j].Parent = workspace.Terrain
+						children[j] = fake
+					end
+				end
+				if moved then 
+					children[i].Parent = workspace.Terrain
+				end
+			end
+		end
+	end
+end
+
+settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+UserSettings():GetService("UserGameSettings").SavedQualityLevel = Enum.SavedQualitySetting.QualityLevel1
+settings().Rendering.EagerBulkExecution = false
+settings().Network.IncomingReplicationLag = -1000
+
+workspace:WaitForChild("Terrain")
+workspace.Terrain.WaterReflectance = 0
+workspace.Terrain.WaterWaveSize = 0
+workspace.Terrain.WaterWaveSpeed = 0
+workspace.Terrain.WaterTransparency = 0
+
+game:GetService("Lighting").GlobalShadows = false
+
+workspace.Terrain:Clear()
+local plates = {}
+if not workspace:FindFirstChild("Baseplate") then
+    for x=-1,1,2 do
+        for z=-1,1,2 do
+            local part = Instance.new("Part")
+            part.Size = Vector3.new(2048,5,2048)
+            part.CFrame = CFrame.new(1024*x,-5,1024*z)
+            part.Anchored=true
+            part.Material="SmoothPlastic"
+            part.Color = Color3.new(0.36,0.6,0.3)
+            part.Name = "Baseplate"
+            part.Parent= workspace
+			plates[#plates+1]= part
+        end
+    end
+end
+local UIS = game:GetService("UserInputService")
+UIS.InputBegan:Connect(function(input,gpe)
+    if gpe==false and UIS:IsKeyDown("LeftControl") then 
+        if input.KeyCode==Enum.KeyCode.RightBracket then 
+            for _,part in ipairs(plates) do
+                part.CFrame=part.CFrame+Vector3.new(0,2.5,0)
+            end
+        elseif input.KeyCode==Enum.KeyCode.LeftBracket then 
+            for _,part in ipairs(plates) do 
+                part.CFrame=part.CFrame-Vector3.new(0,2.5,0)
+            end
+        end
+    end
+end)
+wait(0.3)
+
+while true do
+	for _,v in ipairs(game:GetService("Lighting"):GetDescendants()) do
+		if v:IsA("PostEffect") then
+			v.Enabled = false
+		end
+	end
+	local des = workspace:GetDescendants()
+	for i=1,#des do
+		check(des[i])
+	end
+	wait(0.3)
+	--faster dex
+	removeDups(workspace:GetChildren())
+
+	wait(600)
+end
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'anti kick',
+    Callback = function()
+        --// Cache
+
+local getgenv, getnamecallmethod, hookmetamethod, newcclosure, checkcaller, stringlower = getgenv, getnamecallmethod, hookmetamethod, newcclosure, checkcaller, string.lower
+
+--// Loaded check
+
+if getgenv().ED_AntiKick then return end
+
+--// Variables
+
+local Players, StarterGui, OldNamecall = game:GetService("Players"), game:GetService("StarterGui")
+
+--// Global Variables
+
+getgenv().ED_AntiKick = {
+	SendNotifications = true, -- Set to true if you want to get notified for every event
+	CheckCaller = true -- Set to true if you want to disable kicking by other executed scripts
+}
+
+--// Main
+
+OldNamecall = hookmetamethod(game, "__namecall", newcclosure(function(...)
+	if (getgenv().ED_AntiKick.CheckCaller and not checkcaller() or true) and stringlower(getnamecallmethod()) == "kick" then
+		if getgenv().ED_AntiKick.SendNotifications then
+			StarterGui:SetCore("SendNotification", {
+				Title = "Etronix Hub",
+				Text = "You Have Sucessfully Avoided Being Kicked!",
+				Icon = "rbxassetid://6238540373",
+				Duration = 2,
+			})
+		end
+
+		return nil
+	end
+
+	return OldNamecall(...)
+end))
+
+if getgenv().ED_AntiKick.SendNotifications then
+	StarterGui:SetCore("SendNotification", {
+		Title = "Blue.cc",
+		Text = "Anti-Kick Enabled!",
+		Icon = "rbxassetid://6238537240",
+		Duration = 5,
+	})
+end
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'anti afk',
+    Callback = function()
+        wait(0.5)local ba=Instance.new("ScreenGui")
+local ca=Instance.new("TextLabel")local da=Instance.new("Frame")
+local _b=Instance.new("TextLabel")local ab=Instance.new("TextLabel")ba.Parent=game.CoreGui
+ba.ZIndexBehavior=Enum.ZIndexBehavior.Sibling;ca.Parent=ba;ca.Active=true
+ca.BackgroundColor3=Color3.new(0.176471,0.176471,0.176471)ca.Draggable=true
+ca.Position=UDim2.new(0.698610067,0,0.098096624,0)ca.Size=UDim2.new(0,370,0,52)
+ca.Font=Enum.Font.SourceSansSemibold;ca.Text="Anti AFK Script"ca.TextColor3=Color3.new(0,1,1)
+ca.TextSize=22;da.Parent=ca
+da.BackgroundColor3=Color3.new(0.196078,0.196078,0.196078)da.Position=UDim2.new(0,0,1.0192306,0)
+da.Size=UDim2.new(0,370,0,107)_b.Parent=da
+_b.BackgroundColor3=Color3.new(0.176471,0.176471,0.176471)_b.Position=UDim2.new(0,0,0.800455689,0)
+_b.Size=UDim2.new(0,370,0,21)_b.Font=Enum.Font.Arial;_b.Text="Made by Blue.cc. (join dc)"
+_b.TextColor3=Color3.new(0,1,1)_b.TextSize=20;ab.Parent=da
+ab.BackgroundColor3=Color3.new(0.176471,0.176471,0.176471)ab.Position=UDim2.new(0,0,0.158377,0)
+ab.Size=UDim2.new(0,370,0,44)ab.Font=Enum.Font.ArialBold;ab.Text="Status: Active"
+ab.TextColor3=Color3.new(0,1,1)ab.TextSize=20;local bb=game:service'VirtualUser'
+game:service'Players'.LocalPlayer.Idled:connect(function()
+bb:CaptureController()bb:ClickButton2(Vector2.new())
+ab.Text="Roblox Tried to kick you but we didnt let them kick you :D"wait(2)ab.Text="Status : Active"end)
+    end
+})
+
+
+local GeneralSection = GeneralTab:CreateSection({
+    Name = 'others',
+    Side = 'Left'  -- 'Left' or 'Right'
+})
+
+GeneralSection:AddButton({
+    Name = 'Camlock',
+    Callback = function()
+        getgenv().AimPart = "HumanoidRootPart" -- For R15 Games: {UpperTorso, LowerTorso, HumanoidRootPart, Head} | For R6 Games: {Head, Torso, HumanoidRootPart}
+getgenv().AimlockKey = "q"
+getgenv().AimRadius = 30 
+getgenv().ThirdPerson = true 
+getgenv().FirstPerson = true
+getgenv().TeamCheck = false -- Check if Target is on your Team (True means it wont lock onto your teamates, false is vice versa) (Set it to false if there are no teams)
+getgenv().PredictMovement = true -- Predicts if they are moving in fast velocity (like jumping) so the aimbot will go a bit faster to match their speed 
+getgenv().PredictionVelocity = 8.8
+
+local Players, Uis, RService, SGui = game:GetService"Players", game:GetService"UserInputService", game:GetService"RunService", game:GetService"StarterGui";
+local Client, Mouse, Camera, CF, RNew, Vec3, Vec2 = Players.LocalPlayer, Players.LocalPlayer:GetMouse(), workspace.CurrentCamera, CFrame.new, Ray.new, Vector3.new, Vector2.new;
+local Aimlock, MousePressed, CanNotify = true, false, false;
+local AimlockTarget;
+getgenv().CiazwareUniversalAimbotLoaded = true
+
+getgenv().WorldToViewportPoint = function(P)
+    return Camera:WorldToViewportPoint(P)
+end
+
+getgenv().WorldToScreenPoint = function(P)
+    return Camera.WorldToScreenPoint(Camera, P)
+end
+
+getgenv().GetObscuringObjects = function(T)
+    if T and T:FindFirstChild(getgenv().AimPart) and Client and Client.Character:FindFirstChild("Head") then 
+        local RayPos = workspace:FindPartOnRay(RNew(
+            T[getgenv().AimPart].Position, Client.Character.Head.Position)
+        )
+        if RayPos then return RayPos:IsDescendantOf(T) end
+    end
+end
+
+getgenv().GetNearestTarget = function()
+    -- Credits to whoever made this, i didnt make it, and my own mouse2plr function kinda sucks
+    local players = {}
+    local PLAYER_HOLD  = {}
+    local DISTANCES = {}
+    for i, v in pairs(Players:GetPlayers()) do
+        if v ~= Client then
+            table.insert(players, v)
+        end
+    end
+    for i, v in pairs(players) do
+        if v.Character ~= nil then
+            local AIM = v.Character:FindFirstChild("Head")
+            if getgenv().TeamCheck == true and v.Team ~= Client.Team then
+                local DISTANCE = (v.Character:FindFirstChild("Head").Position - game.Workspace.CurrentCamera.CFrame.p).magnitude
+                local RAY = Ray.new(game.Workspace.CurrentCamera.CFrame.p, (Mouse.Hit.p - game.Workspace.CurrentCamera.CFrame.p).unit * DISTANCE)
+                local HIT,POS = game.Workspace:FindPartOnRay(RAY, game.Workspace)
+                local DIFF = math.floor((POS - AIM.Position).magnitude)
+                PLAYER_HOLD[v.Name .. i] = {}
+                PLAYER_HOLD[v.Name .. i].dist= DISTANCE
+                PLAYER_HOLD[v.Name .. i].plr = v
+                PLAYER_HOLD[v.Name .. i].diff = DIFF
+                table.insert(DISTANCES, DIFF)
+            elseif getgenv().TeamCheck == false and v.Team == Client.Team then 
+                local DISTANCE = (v.Character:FindFirstChild("Head").Position - game.Workspace.CurrentCamera.CFrame.p).magnitude
+                local RAY = Ray.new(game.Workspace.CurrentCamera.CFrame.p, (Mouse.Hit.p - game.Workspace.CurrentCamera.CFrame.p).unit * DISTANCE)
+                local HIT,POS = game.Workspace:FindPartOnRay(RAY, game.Workspace)
+                local DIFF = math.floor((POS - AIM.Position).magnitude)
+                PLAYER_HOLD[v.Name .. i] = {}
+                PLAYER_HOLD[v.Name .. i].dist= DISTANCE
+                PLAYER_HOLD[v.Name .. i].plr = v
+                PLAYER_HOLD[v.Name .. i].diff = DIFF
+                table.insert(DISTANCES, DIFF)
+            end
+        end
+    end
+    
+    if unpack(DISTANCES) == nil then
+        return nil
+    end
+    
+    local L_DISTANCE = math.floor(math.min(unpack(DISTANCES)))
+    if L_DISTANCE > getgenv().AimRadius then
+        return nil
+    end
+    
+    for i, v in pairs(PLAYER_HOLD) do
+        if v.diff == L_DISTANCE then
+            return v.plr
+        end
+    end
+    return nil
+end
+
+Mouse.KeyDown:Connect(function(a)
+    if a == AimlockKey and AimlockTarget == nil then
+        pcall(function()
+            if MousePressed ~= true then MousePressed = true end 
+            local Target;Target = GetNearestTarget()
+            if Target ~= nil then 
+                AimlockTarget = Target
+            end
+        end)
+    elseif a == AimlockKey and AimlockTarget ~= nil then
+        if AimlockTarget ~= nil then AimlockTarget = nil end
+        if MousePressed ~= false then 
+            MousePressed = false 
+        end
+    end
+end)
+--[[
+Mouse.KeyDown:Connect(function(a)
+    if a == AimlockToggleKey then
+        Aimlock = not Aimlock
+    end
+end)
+]]
+RService.RenderStepped:Connect(function()
+    if getgenv().ThirdPerson == true and getgenv().FirstPerson == true then 
+        if (Camera.Focus.p - Camera.CoordinateFrame.p).Magnitude > 1 or (Camera.Focus.p - Camera.CoordinateFrame.p).Magnitude <= 1 then 
+            CanNotify = true 
+        else 
+            CanNotify = false 
+        end
+    elseif getgenv().ThirdPerson == true and getgenv().FirstPerson == false then 
+        if (Camera.Focus.p - Camera.CoordinateFrame.p).Magnitude > 1 then 
+            CanNotify = true 
+        else 
+            CanNotify = false 
+        end
+    elseif getgenv().ThirdPerson == false and getgenv().FirstPerson == true then 
+        if (Camera.Focus.p - Camera.CoordinateFrame.p).Magnitude <= 1 then 
+            CanNotify = true 
+        else 
+            CanNotify = false 
+        end
+    end
+    if Aimlock == true and MousePressed == true then 
+        if AimlockTarget and AimlockTarget.Character and AimlockTarget.Character:FindFirstChild(getgenv().AimPart) then 
+            if getgenv().FirstPerson == true then
+                if CanNotify == true then
+                    if getgenv().PredictMovement == true then 
+                        Camera.CFrame = CF(Camera.CFrame.p, AimlockTarget.Character[getgenv().AimPart].Position + AimlockTarget.Character[getgenv().AimPart].Velocity/PredictionVelocity)
+                    elseif getgenv().PredictMovement == false then 
+                        Camera.CFrame = CF(Camera.CFrame.p, AimlockTarget.Character[getgenv().AimPart].Position)
+                    end
+                end
+            elseif getgenv().ThirdPerson == true then 
+                if CanNotify == true then
+                    if getgenv().PredictMovement == true then 
+                        Camera.CFrame = CF(Camera.CFrame.p, AimlockTarget.Character[getgenv().AimPart].Position + AimlockTarget.Character[getgenv().AimPart].Velocity/PredictionVelocity)
+                    elseif getgenv().PredictMovement == false then 
+                        Camera.CFrame = CF(Camera.CFrame.p, AimlockTarget.Character[getgenv().AimPart].Position)
+                    end
+                end 
+            end
+        end
+    end
+end)
+getgenv().keytoclick = "q"
+tool = Instance.new("Tool")
+tool.RequiresHandle = false
+tool.Name = keytoclick
+tool.Activated:connect(function()
+    local vim = game:service("VirtualInputManager")
+vim:SendKeyEvent(true, keytoclick, false, game)
+end)
+tool.Parent = game.Players.LocalPlayer.Backpack
+wait(0.2)
+local AkaliNotif = loadstring(game:HttpGet("https://raw.githubusercontent.com/Kinlei/Dynissimo/main/Scripts/AkaliNotif.lua"))();
+local Notify = AkaliNotif.Notify;
+Notify({
+Description = "maz#6798";
+Title = "wspguys";
+Duration = 10;
+});
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'ESP name with cham',
+    Callback = function()
+        local FillColor = Color3.fromRGB(175,25,255)
+local DepthMode = "AlwaysOnTop"
+local FillTransparency = 0
+local OutlineColor = Color3.fromRGB(255,255,255)
+local OutlineTransparency = 0
+
+local CoreGui = game:FindService("CoreGui")
+local Players = game:FindService("Players")
+local lp = Players.LocalPlayer
+local connections = {}
+
+local Storage = Instance.new("Folder")
+Storage.Parent = CoreGui
+Storage.Name = "Highlight_Storage"
+
+local function Highlight(plr)
+    local Highlight = Instance.new("Highlight")
+    Highlight.Name = plr.Name
+    Highlight.FillColor = FillColor
+    Highlight.DepthMode = DepthMode
+    Highlight.FillTransparency = FillTransparency
+    Highlight.OutlineColor = OutlineColor
+    Highlight.OutlineTransparency = 0
+    Highlight.Parent = Storage
+    
+    local plrchar = plr.Character
+    if plrchar then
+        if plr ~= game.Players.LocalPlayer then
+        Highlight.Adornee = plrchar
+    end
+end
+
+    connections[plr] = plr.CharacterAdded:Connect(function(char)
+        Highlight.Adornee = char
+    end)
+end
+
+Players.PlayerAdded:Connect(Highlight)
+for i,v in next, Players:GetPlayers() do
+    if v ~= game.Players.LocalPlayer then
+    Highlight(v)
+end
+end
+
+Players.PlayerRemoving:Connect(function(plr)
+    local plrname = plr.Name
+    if Storage[plrname] then
+        Storage[plrname]:Destroy()
+    end
+    if connections[plr] then
+        connections[plr]:Disconnect()
+    end
+end)
+
+--[[
+	WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+]]
+--//Toggle\\--
+getgenv().Toggle = true -- This toggles the esp, turning it to false will turn it off
+getgenv().TC = false -- This toggles team check, turning it on will turn on team check
+local PlayerName = "Name" -- You can decide if you want the Player's name to be a display name which is "DisplayName", or username which is "Name"
+ 
+--//Variables\\--
+local P = game:GetService("Players")
+local LP = P.LocalPlayer
+ 
+--//Debounce\\--
+local DB = false
+ 
+--//Loop\\--
+while task.wait() do
+	if not getgenv().Toggle then
+		break
+	end
+	if DB then 
+		return 
+	end
+	DB = true
+ 
+	pcall(function()
+		for i,v in pairs(P:GetChildren()) do
+			if v:IsA("Player") then
+				if v ~= LP then
+					if v.Character then
+ 
+						local pos = math.floor(((LP.Character:FindFirstChild("HumanoidRootPart")).Position - (v.Character:FindFirstChild("HumanoidRootPart")).Position).magnitude)
+						-- Credits to Infinite Yield for this part (pos) ^^^^^^
+ 
+						if v.Character:FindFirstChild("Totally NOT Esp") == nil and v.Character:FindFirstChild("Icon") == nil and getgenv().TC == false then
+ 
+							--//ESP-Text\\--
+							local Icon = Instance.new("BillboardGui", v.Character.HumanoidRootPart)
+							local ESPText = Instance.new("TextLabel")
+ 
+							Icon.Name = "Icon"
+							Icon.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+							Icon.Active = true
+							Icon.AlwaysOnTop = true
+							Icon.ExtentsOffset = Vector3.new(0, 1, 0)
+							Icon.LightInfluence = 1.000
+							Icon.Size = UDim2.new(0, 800, 0, 50)
+ 
+							ESPText.Name = "ESP Text"
+							ESPText.Parent = Icon
+							ESPText.BackgroundColor3 = v.TeamColor.Color
+							ESPText.BackgroundTransparency = 1.000
+							ESPText.Size = UDim2.new(0, 800, 0, 50)
+							ESPText.Font = Enum.Font.SciFi
+							ESPText.Text = v[PlayerName]
+							ESPText.TextColor3 = v.TeamColor.Color
+							ESPText.TextSize = 10
+							ESPText.TextWrapped = true
+						else
+							if v.TeamColor ~= LP.TeamColor and v.Character:FindFirstChild("Totally NOT Esp") == nil and v.Character:FindFirstChild("Icon") == nil and getgenv().TC == true then
+ 
+ 
+								--//ESP-Text\\--
+								local Icon = Instance.new("BillboardGui", v.Character.HumanoidRootPart)
+								local ESPText = Instance.new("TextLabel")
+ 
+								Icon.Name = "Icon"
+								Icon.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+								Icon.Active = true
+								Icon.AlwaysOnTop = true
+								Icon.ExtentsOffset = Vector3.new(0, 1, 0)
+								Icon.LightInfluence = 1.000
+								Icon.Size = UDim2.new(0, 800, 0, 50)
+ 
+								ESPText.Name = "ESP Text"
+								ESPText.Parent = Icon
+								ESPText.BackgroundColor3 = v.TeamColor.Color
+								ESPText.BackgroundTransparency = 1.000
+								ESPText.Size = UDim2.new(0, 800, 0, 50)
+								ESPText.Font = Enum.Font.SciFi
+								ESPText.Text = v[PlayerName]
+								ESPText.TextColor3 = v.TeamColor.Color
+								ESPText.TextSize = 10
+								ESPText.TextWrapped = true
+							else
+								if not v.Character:FindFirstChild("Totally NOT Esp").FillColor == v.TeamColor.Color and not v.Character:FindFirstChild("Icon").TextColor3 == v.TeamColor.Color then
+									v.Character:FindFirstChild("Totally NOT Esp").FillColor = v.TeamColor.Color
+									v.Character:FindFirstChild("Icon").TextColor3 = v.TeamColor.Color
+								else
+									if v.Character:FindFirstChild("Totally NOT Esp").Enabled == false and v.Character:FindFirstChild("Icon").Enabled == false then
+										v.Character:FindFirstChild("Totally NOT Esp").Enabled = true
+										v.Character:FindFirstChild("Icon").Enabled = true
+									else
+										if v.Character:FindFirstChild("Icon") then
+											v.Character:FindFirstChild("Icon")["ESP Text"].Text = v[PlayerName]
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end)
+ 
+	wait()
+ 
+	DB = false
+end
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'chat spy',
+    Callback = function()
+        --This script reveals ALL hidden messages in the default chat
+--Credit to CyrusNecktie for editing the script https://github.com/CyrusNecktie
+
+enabled = true --chat "/spy" to toggle!
+spyOnMyself = true --if true will check your messages too
+public = false --if true will chat the logs publicly (fun, risky)
+publicItalics = true --if true will use /me to stand out
+privateProperties = { --customize private logs
+	Color = Color3.fromRGB(0,255,255); 
+	Font = Enum.Font.SourceSansBold;
+	TextSize = 18;
+}
+
+
+local StarterGui = game:GetService("StarterGui")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer or Players:GetPropertyChangedSignal("LocalPlayer"):Wait() or Players.LocalPlayer
+local saymsg = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("SayMessageRequest")
+local getmsg = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("OnMessageDoneFiltering")
+local instance = (_G.chatSpyInstance or 0) + 1
+_G.chatSpyInstance = instance
+
+local function onChatted(p,msg)
+	if _G.chatSpyInstance == instance then
+		if p==player and msg:lower():sub(1,4)=="/spy" then
+			enabled = not enabled
+			wait(0.3)
+			privateProperties.Text = "{SPY "..(enabled and "EN" or "DIS").."ABLED}"
+			StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+		elseif enabled and (spyOnMyself==true or p~=player) then
+			msg = msg:gsub("[\n\r]",''):gsub("\t",' '):gsub("[ ]+",' ')
+			local hidden = true
+			local conn = getmsg.OnClientEvent:Connect(function(packet,channel)
+				if packet.SpeakerUserId==p.UserId and packet.Message==msg:sub(#msg-#packet.Message+1) and (channel=="All" or (channel=="Team" and public==false and Players[packet.FromSpeaker].Team==player.Team)) then
+					hidden = false
+				end
+			end)
+			wait(1)
+			conn:Disconnect()
+			if hidden and enabled then
+				if public then
+					saymsg:FireServer((publicItalics and "/me " or '').."{SPY} [".. p.Name .."]: "..msg,"All")
+				else
+					privateProperties.Text = "{SPY} [".. p.Name .."]: "..msg
+					StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+				end
+			end
+		end
+	end
+end
+
+for _,p in ipairs(Players:GetPlayers()) do
+	p.Chatted:Connect(function(msg) onChatted(p,msg) end)
+end
+Players.PlayerAdded:Connect(function(p)
+	p.Chatted:Connect(function(msg) onChatted(p,msg) end)
+end)
+privateProperties.Text = "{SPY "..(enabled and "EN" or "DIS").."ABLED}"
+StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+if not player.PlayerGui:FindFirstChild("Chat") then wait(3) end
+local chatFrame = player.PlayerGui.Chat.Frame
+chatFrame.ChatChannelParentFrame.Visible = true
+chatFrame.ChatBarParentFrame.Position = chatFrame.ChatChannelParentFrame.Position+UDim2.new(UDim.new(),chatFrame.ChatChannelParentFrame.Size.Y)
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'reset',
+    Callback = function()
+        local a1 = Instance.new("Model", workspace)
+local a2 = Instance.new("Part", a1)
+a2.CanCollide = true
+a2.Anchored = true
+a2.CFrame = CFrame.new(10000, 10000, 10000)
+a2.Name = "Torso"
+local a3 = Instance.new("Humanoid", a1)
+a3.MaxHealth=100;a3.Health=100
+game.Players.LocalPlayer.Character = a1
+a3.Health=0
+    end
+})
+
+GeneralSection:AddButton({
+    Name = 'Best btools',
+    Callback = function()
+        --[[
+Cyclically's Custom BTools
+BTools will only replicate on unanchored parts
+https://v3rmillion.net/member.php?action=profile&uid=785986
+]]
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local mouse = LocalPlayer:GetMouse()
+local movetool = Instance.new("Tool", LocalPlayer.Backpack)
+local deletetool = Instance.new("Tool", LocalPlayer.Backpack)
+local undotool = Instance.new("Tool", LocalPlayer.Backpack)
+local identifytool = Instance.new("Tool", LocalPlayer.Backpack)
+local movedetect = false
+local movingpart = nil
+local movetransparency = 0
+if editedparts == nil then
+editedparts = {}
+parentfix = {}
+positionfix = {}
+end
+deletetool.Name = "Delete"
+undotool.Name = "Undo"
+identifytool.Name = "Identify"
+movetool.Name = "Move"
+undotool.CanBeDropped = false
+deletetool.CanBeDropped = false
+identifytool.CanBeDropped = false
+movetool.CanBeDropped = false
+undotool.RequiresHandle = false
+deletetool.RequiresHandle = false
+identifytool.RequiresHandle = false
+movetool.RequiresHandle = false
+local function createnotification(title, text)
+game:GetService("StarterGui"):SetCore("SendNotification", {
+Title = title;
+Text = text;
+Duration = 1;
+})
+end
+deletetool.Activated:Connect(function()
+createnotification("Delete Tool", "You have deleted "..mouse.Target.Name)
+table.insert(editedparts, mouse.Target)
+table.insert(parentfix, mouse.Target.Parent)
+table.insert(positionfix, mouse.Target.CFrame)
+mouse.Target.Parent = nil
+end)
+undotool.Activated:Connect(function()
+createnotification("Undo Tool", "You have undone "..editedparts[#editedparts].Name)
+editedparts[#editedparts].Parent = parentfix[#parentfix]
+editedparts[#editedparts].CFrame = positionfix[#positionfix]
+table.remove(positionfix, #positionfix)
+table.remove(editedparts, #editedparts)
+table.remove(parentfix, #parentfix)
+end)
+identifytool.Activated:Connect(function()
+createnotification("Identify Tool", "Instance: "..mouse.Target.ClassName.."\nName: "..mouse.Target.Name)
+end)
+movetool.Activated:Connect(function()
+createnotification("Move Tool", "You are moving: "..mouse.Target.Name)
+movingpart = mouse.Target
+movedetect = true
+movingpart.CanCollide = false
+movetransparency = movingpart.Transparency
+movingpart.Transparency = 0.5
+mouse.TargetFilter = movingpart
+table.insert(editedparts, movingpart)
+table.insert(parentfix, movingpart.Parent)
+table.insert(positionfix, movingpart.CFrame)
+movingpart.Transparency = movingpart.Transparency / 2
+repeat
+mouse.Move:Wait()
+movingpart.CFrame = CFrame.new(mouse.Hit.p)
+until movedetect == false
+end)
+movetool.Deactivated:Connect(function()
+createnotification("Move Tool", "You have stopped moving: "..mouse.Target.Name)
+movingpart.CanCollide = true
+movedetect = false
+mouse.TargetFilter = nil
+movingpart.Transparency = movetransparenc
+end)
+    end
+})
+
+GeneralSection:AddToggle({
+    Name = 'ATM status',
+    Value = false,          -- Default state
+    Flag = 'feature_toggle', -- Unique identifier
+    Locked = false,         -- Prevent user changes
+    Callback = function(state)
+        local player = game.Players.LocalPlayer
+        local screenGui = player:FindFirstChild("PlayerGui"):FindFirstChild("ATMStatusGUI")
+
+        if state then
+            if not screenGui then
+                screenGui = Instance.new("ScreenGui")
+                screenGui.Name = "ATMStatusGUI"
+                screenGui.Parent = player:WaitForChild("PlayerGui")
+
+                local frame = Instance.new("Frame")
+                frame.Size = UDim2.new(0, 300, 0, 400)
+                frame.Position = UDim2.new(1, -320, 0.5, -200)
+                frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+                frame.BackgroundTransparency = 0.2
+                frame.BorderSizePixel = 0
+                frame.Parent = screenGui
+
+                local corner = Instance.new("UICorner")
+                corner.CornerRadius = UDim.new(0, 10)
+                corner.Parent = frame
+
+                local shadow = Instance.new("ImageLabel")
+                shadow.AnchorPoint = Vector2.new(0.5, 0.5)
+                shadow.Position = UDim2.new(0.5, 0, 0.5, 5)
+                shadow.Size = UDim2.new(1, 40, 1, 40)
+                shadow.BackgroundTransparency = 1
+                shadow.Image = "rbxassetid://1316045217"  
+                shadow.ImageTransparency = 0.7
+                shadow.ZIndex = -1
+                shadow.Parent = frame
+
+                local title = Instance.new("TextLabel")
+                title.Size = UDim2.new(1, 0, 0, 40)
+                title.BackgroundTransparency = 1
+                title.Text = "ATM Status"
+                title.TextColor3 = Color3.fromRGB(255, 255, 255)
+                title.TextScaled = true
+                title.Font = Enum.Font.GothamBold
+                title.TextStrokeTransparency = 0.75
+                title.Parent = frame
+
+                local titleGradient = Instance.new("UIGradient")
+                titleGradient.Color = ColorSequence.new{
+                    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+                    ColorSequenceKeypoint.new(1, Color3.fromRGB(200, 200, 200))
+                }
+                titleGradient.Rotation = 90
+                titleGradient.Parent = title
+
+                local scrollingFrame = Instance.new("ScrollingFrame")
+                scrollingFrame.Size = UDim2.new(1, -10, 1, -50)
+                scrollingFrame.Position = UDim2.new(0, 5, 0, 45)
+                scrollingFrame.BackgroundTransparency = 1
+                scrollingFrame.ScrollBarThickness = 8
+                scrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(120, 120, 120)
+                scrollingFrame.Parent = frame
+
+                local uiListLayout = Instance.new("UIListLayout")
+                uiListLayout.Parent = scrollingFrame
+                uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+                uiListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+                uiListLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+                uiListLayout.Padding = UDim.new(0, 5)
+
+                local function updateATMStatus()
+                    for _, child in ipairs(scrollingFrame:GetChildren()) do
+                        if child:IsA("TextLabel") then
+                            child:Destroy()
+                        end
+                    end
+
+                    local ATMS = game:GetService("Workspace").Map:WaitForChild("ATMS")
+                    local labels = {}
+
+                    for i = 1, 15 do
+                        local atmName = "ATM: " .. i
+                        local atm = ATMS:FindFirstChild("ATM" .. i)
+
+                        if atm then
+                            local attachment = atm:FindFirstChild("Attachment")
+                            if attachment then
+                                local proximityPrompt = attachment:FindFirstChild("ProximityPrompt")
+                                local textColor = Color3.fromRGB(255, 0, 0) 
+                                if proximityPrompt and proximityPrompt.Enabled then
+                                    textColor = Color3.fromRGB(0, 255, 0)  
+                                end
+
+                                local textLabel = Instance.new("TextLabel")
+                                textLabel.Size = UDim2.new(1, -20, 0, 25)
+                                textLabel.BackgroundTransparency = 0.1
+                                textLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+                                textLabel.Text = atmName
+                                textLabel.TextColor3 = textColor 
+                                textLabel.TextScaled = true
+                                textLabel.Font = Enum.Font.Gotham
+                                textLabel.TextXAlignment = Enum.TextXAlignment.Left
+                                textLabel.TextYAlignment = Enum.TextYAlignment.Center
+                                textLabel.Parent = scrollingFrame
+
+                                local labelCorner = Instance.new("UICorner")
+                                labelCorner.CornerRadius = UDim.new(0, 6)
+                                labelCorner.Parent = textLabel
+
+                                local labelGradient = Instance.new("UIGradient")
+                                labelGradient.Color = ColorSequence.new{
+                                    ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 60, 60)),
+                                    ColorSequenceKeypoint.new(1, Color3.fromRGB(80, 80, 80))
+                                }
+                                labelGradient.Rotation = 90
+                                labelGradient.Parent = textLabel
+                                
+                                table.insert(labels, textLabel)
+                            end
+                        end
+                    end
+
+                    local contentHeight = #labels * 30  
+                    scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, contentHeight)
+                end
+
+                updateATMStatus()
+
+                local connection
+                connection = game:GetService("RunService").Heartbeat:Connect(function()
+                    if state then
+                        updateATMStatus()
+                    else
+                        if connection then connection:Disconnect() end
+                    end
+                end)
+            end
+        else
+            if screenGui then
+                screenGui:Destroy()
+            end
+        end
+    end
+})
